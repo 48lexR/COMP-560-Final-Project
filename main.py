@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+from heuristics.heuristic import Heuristic
+from heuristics.human import Human
+from heuristics.limitedwalls import Computer
 from heuristics.minimax import Heuristic as Minimax
 from heuristics.random_player import Heuristic as Random
 from heuristics.greedy import Heuristic as Greedy
@@ -19,10 +22,17 @@ def create_heuristic(name: str, depth=5) -> any:
             return Greedy()
         case "ran":
             return Random()
+        case "hum":
+            return Human()
+        case "com":
+            return Computer(tile_limit = 3*5//4)
         case _:
             raise Exception("Heuristic not recognized")
 
 def main():
+    #heuristic_a = Heuristic()
+    #heuristic_b = Heuristic()
+    c = Controller(5, 5)
     num_iters = 50
     if len(sys.argv) < 3:
         print(f"""Usage: python3 -m main <heuristic> <heuristic> [options]
